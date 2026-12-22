@@ -1,0 +1,53 @@
+<div class="stack-home">
+ <figure id="class-size" data-chart="class-size" class="stack" aria-labelledby="stack-title" aria-describedby="stack-note">
+  <div class="stack-head">
+   <figcaption id="stack-title">Annual HS diplomas per 100 earlier ninth graders</figcaption>
+   <button class="button" type="button" id="stack-expand" hidden aria-haspopup="dialog">Full screen</button>
+  </div>
+  <div class="stack-tools" hidden>
+   <label>Reference group
+    <select id="stack-mode">
+     <option value="grade9">Fall ninth-grade census</option>
+     <option value="cohort">DPI adjusted cohort</option>
+    </select>
+   </label>
+   <label>UNC entry year <select id="stack-year">{% for y in years %}<option{% if y==2025 %} selected{% endif %}>{{y}}</option>{% endfor %}</select></label>
+  </div>
+  <div class="stack-key" aria-live="polite" aria-atomic="true">
+   <div><b id="stack-date">Fall 2021</b><strong id="stack-total">{{n(2025,'grade9')}}</strong><small id="stack-base">Public ninth graders</small></div>
+   {% for field, name, key, pct in [('complete','Annual public HS diplomas','graduates','pct_graduates_of_grade9'),('gap','Difference in counts','grade9_gap','pct_grade9_gap_of_grade9'),('unc','UNC resident first-years','residents','pct_grade9')] %}
+   <div class="key-{{field}}">
+    <b>{{n(2025,key)}}</b>
+    <strong>{{n(2025,pct,'percent')}}</strong>
+    <small>{{name}}</small>
+   </div>
+   {% endfor %}
+  </div>
+  <p class="stack-sum">The {{n(2025,'graduates')}} HS diplomas awarded in 2025 include students who started high school in different years. The difference in counts cannot measure dropouts.</p>
+  {% for mode, spec in stacks.items() %}
+  <div class="stack-panel" data-mode="{{mode}}" data-first="{{spec.first}}" data-last="{{spec.last}}"{% if not loop.first %} hidden{% endif %}>
+   {% for detail in (false,true) %}
+   {% if detail %}<div class="detail-title">UNC resident first-years <span>Separate comparison, same denominator · 0–4%</span></div>{% endif %}
+   <div class="stack-plot {{'stack-zoom' if detail else 'stack-whole'}}" role="img" aria-label="{{'UNC resident first-years' if detail else ('Annual HS diplomas and the difference in counts' if mode=='grade9' else 'Graduated within four years and did not graduate within four years')}} per 100 {{'earlier NC public ninth graders' if mode=='grade9' else 'students in the adjusted cohort'}}, {{spec.first}} to {{2025 if mode=='grade9' and not detail else spec.last}}.">
+    {% for tick in ([0,2,4] if detail else [0,20,40,60,80,100]) %}
+    <span class="stack-tick" style="bottom:{{tick*25 if detail else tick}}%">{{tick}}%</span>
+    {% endfor %}
+    <div class="columns">
+    {% for y in range(spec.first, spec.last+1) %}
+     {% set row=d[y] %}
+     {% set value=row['pct_' ~ mode] if detail else row['pct_' ~ spec.complete ~ '_of_' ~ mode] %}
+     <div class="column{{' chosen' if y==2025 else ''}}{{' empty' if value==none else ''}}" data-year="{{y}}"{% if value!=none %} style="--share:{{value * (25 if detail else 1)}}%"{% endif %}>
+      {% if value!=none %}{% if detail %}<i class="unc"></i>{% else %}<i class="gap"></i><i class="complete"></i>{% endif %}{% endif %}
+      {% if detail and y in spec.ticks %}<span class="stack-x">{{y}}</span>{% endif %}
+     </div>
+    {% endfor %}
+    </div>
+   </div>
+   {% endfor %}
+  </div>
+  {% endfor %}
+  <label class="stack-slider" hidden>UNC entry year <input type="range" min="{{stacks.grade9.first}}" max="{{stacks.grade9.last}}" value="2025" step="1" aria-label="Select a year on the stacked bars"></label>
+  <p class="caption" id="stack-note">The census includes repeaters. Moves and graduation timing also affect the gap. Annual HS diplomas cover 1969–2025. UNC counts include private school, home school and earlier graduates. We cannot identify which students enrolled.</p>
+ </figure>
+</div>
+<dialog id="stack-dialog" aria-labelledby="stack-title"></dialog>

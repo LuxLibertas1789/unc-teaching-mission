@@ -1,0 +1,79 @@
+name: Build and publish enrollment report
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Serialize main builds to keep an older run from publishing after a newer one.
+concurrency:
+  group: enrollment-report-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build and check the report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Portable builds never inherit the identity of a private repository.
+      REPORT_REPOSITORY: ${{ github.event.repository.visibility == 'public' && github.repository || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.10.6"
+          enable-cache: false
+      - run: uv sync --locked
+      - run: uv run --locked ruff format --check .
+      - run: uv run --locked ruff check .
+      - run: uv run --locked mypy
+      - name: Generate charts, PDF, data and standalone HTML
+        run: bash scripts/build_site.sh
+      - name: Check for outdated repository previews
+        if: env.REPORT_REPOSITORY == ''
+        run: |
+          if ! git diff --exit-code --stat -- docs; then
+            echo "::warning::The checked-in previews differ from this build. Run bash scripts/build_site.sh to refresh them."
+          fi
+      - run: uv run --locked pytest -q
+      - name: Test hosted and offline downloads, charts and print layout
+        run: uv run --locked python scripts/check_browser.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: report-preview
+          path: .scratch/browser/
+          retention-days: 7
+      - name: Stage only public report files
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          cp docs/{index.html,report.html,brief.pdf,summary.html,summary.pdf,ninth-grade.html,ninth-grade.pdf,annual.csv,population.csv,outlook.csv,meeting.csv,sources.csv,summary.json} "$RUNNER_TEMP/site/"
+      - name: Upload the tested site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/site
+
+  publish:
+    name: Publish to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified site
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

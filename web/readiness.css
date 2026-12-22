@@ -1,0 +1,104 @@
+#graduation-standards {font-size:clamp(33px,3.2vw,44px)}
+#aligned .denominator-note {
+  background:var(--sky);
+  border-left:4px solid var(--carolina);
+  padding:14px 18px;
+  line-height:1.55;
+}
+#readiness {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  gap: 28px 6%;
+  margin-top: 12px;
+  padding-top: 34px;
+  border-top: 1px solid var(--rule);
+}
+#readiness h3 {
+  margin: 0 0 14px;
+  font: 400 clamp(28px, 2.7vw, 36px)/1.1 var(--serif);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+#readiness .threshold-bar {
+  display: flex;
+  height: 24px;
+  gap: 2px;
+  margin: 18px 0 6px;
+}
+#readiness th {
+  white-space: normal;
+}
+#readiness tbody th {
+  padding-left: 20px;
+  position: relative;
+}
+#readiness i {
+  position: absolute;
+  top: calc(50% - 5px);
+  left: 0;
+  width: 10px;
+  height: 10px;
+}
+#readiness td {
+  font-weight: 700;
+}
+#readiness .caption {
+  font-size: 14px;
+  margin-top: 14px;
+}
+#denominators {
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+#denominators p {
+  margin-bottom: 0;
+}
+.ratio-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin: 22px 0;
+}
+.ratio-pair div {
+  color: var(--blue);
+  border-top: 4px solid;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ratio-pair div + div {color: var(--teal)}
+.ratio-pair dt {font-weight: 700}
+.ratio-pair dd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 6px 0 0;
+}
+.ratio-pair dd > span {color: var(--ink)}
+.ratio-pair strong {
+  font: 400 clamp(36px, 3.8vw, 50px)/1.12 var(--serif);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+#readiness .ninth-start {
+  padding: 26px 32px;
+  background: #edf5fb;
+  border-left: 4px solid var(--blue);
+}
+#readiness .ninth-start p {
+  max-width: 88ch;
+  margin-bottom: 0;
+}
+@media (max-width: 850px) {
+  #readiness {grid-template-columns: minmax(0, 1fr)}
+  #readiness .ninth-start {padding: 20px}
+  .ratio-pair {grid-template-columns: 1fr; gap: 14px}
+}
+@media (max-width: 480px) {
+  #readiness table {font-size: 14px}
+  #readiness thead {font-size: 12px}
+  #readiness th, #readiness td {padding-inline: 4px}
+  #readiness th:first-child {width: 52%}
+  #readiness tbody th {padding-left: 16px}
+}

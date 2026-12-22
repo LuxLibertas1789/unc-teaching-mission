@@ -1,0 +1,5 @@
+{% if home %}/* {{font_license}} */{% endif %}{% for weight,font in fonts.items() %}
+@font-face{font-family:"Open Sans";font-weight:{{weight}};src:url(data:font/ttf;base64,{{font}}) format("truetype")}
+{% endfor %}{% for style,font in serif_fonts.items() %}
+@font-face{font-family:"Source Serif 4";font-style:{{style}};src:url(data:font/woff2;base64,{{font}}) format("woff2")}
+{% endfor %}

@@ -1,0 +1,15 @@
+year,measure,value,source_id
+2006,effort_pct,2.83,SFID
+2023,effort_pct,2.05,SFID
+2023,effort_rank,49,SFID
+2023,effort_us_mean,3.13,SFID
+2006,teacher_rank,27,PAY06
+2012,teacher_rank,46,PAY06
+2025,teacher_rank,43,PAY25
+2012,education_rank,25,K12
+2026,education_rank,24,K26
+2009,textbooks,67.15,T09
+2015,textbooks,14.86,T15
+2026,textbooks,37.15,T26
+2026,grade9_lea,122507,LEA26
+2026,grade9_charter_regional,10317,CH26

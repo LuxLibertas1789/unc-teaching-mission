@@ -1,0 +1,242 @@
+{% from "chart.html" import figure with context %}
+{% macro note(n) -%}<sup><a href="#fn{{n}}" aria-label="Source note {{n}}">{{n}}</a></sup>{%- endmacro %}
+{% macro source(key,label='',note='') -%}<a href="{{sources[key].url}}"{% if home %} data-evidence="{{note or key}}"{% endif %}>{{label or sources[key].title}}</a>{%- endmacro %}
+{% macro n(y,k,u='count') -%}{{d[y][k]|num(u)}}{%- endmacro %}
+{% macro linkcell(y,k,u='count') %}{% if d[y][k]!=none %}{{source(d[y][k+'_src'],d[y][k]|num(u),k ~ ':' ~ y)}}{% else %}—{% endif %}{% endmacro %}
+{% macro result(key,label) -%}{% if home %}<span data-evidence="{{key}}">{{label}}</span>{% else %}{{label}}{% endif %}{%- endmacro %}
+{% macro point(y,k,u='count') -%}{% if d[y][k]!=none %}{{result(k ~ ':' ~ y,n(y,k,u))}}{% else %}—{% endif %}{%- endmacro %}
+{% from "mark.html" import well_lines, favicon %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Comparing UNC–Chapel Hill resident first-year enrollment with public graduates and incoming public ninth graders across North Carolina.">
+{% set report_title = "Has Carolina fallen behind? Was enrolling 5% of high school graduates the “historic norm”? Or is there more to the story?" if home else "Has Carolina fallen behind?" -%}
+<title>{{report_title}} | {{ "Checking the 5% claim" if home else "The ninth-grade comparison" }}</title>
+<meta property="og:title" content="{{report_title}}">
+<meta property="og:description" content="How often did Carolina reach 5%? Compare in-state enrollment with public HS diplomas and public ninth graders since 1969.">
+<meta property="og:type" content="article">
+{% if source_url %}<link rel="canonical" href="{{public_url}}">
+<meta property="og:url" content="{{public_url}}">{% endif %}
+<meta name="theme-color" content="#13294b">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,{{favicon|urlencode}}">
+<style>{% include 'fonts.css' %}{{css|safe}}{% if home %}{% include 'awards.css' %}{% include 'readiness.css' %}{% include 'evidence.css' %}{% include 'carolina.css' %}{% endif %}</style>
+</head>
+<body class="{{ 'benchmark' if home else 'original' }}">
+<div class="screen">
+<a href="#main" class="skip">Skip to report</a>
+<header id="top"><div class="wrap mast">
+ <a class="identity" href="#top">{% if home %}
+ <svg class="well-mark" viewBox="0 0 40 44" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+   {{well_lines()}}
+ </svg>
+ 2026 UNC Enrollment Growth Data{% else %}<svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true"><path d="M1 23L10 15L17 18L31 6" fill="none" stroke="#13294b" stroke-width="3"/><path d="M1 16L10 8L17 11L28 1" fill="none" stroke="#4b9cd3" stroke-width="3"/></svg>NC <span>/</span> Higher education{% endif %}</a>
+ {% if home %}
+ <nav aria-label="Report sections"><a href="#history">The 5% claim</a><a href="#population">The ’90s</a><a href="#pace">Growth</a><a href="#graduates">Graduation</a><a href="#scenarios">What if?</a><a href="#seats">Per 100</a><a href="#sources">Sources</a></nav>
+ {% else %}
+ <nav aria-label="Report sections"><a href="#population">Population</a><a href="#graduates">Graduation</a><a href="#requirements">Requirements</a><a href="#class-size">Class size</a><a href="#targets">2030</a><a href="#statements">Quotes</a><a href="#sources">Sources</a></nav>
+ {% endif %}
+</div></header>
+<main id="main">
+ {% if home %}
+ {% set article %}{% include "benchmark.html" %}{% endset %}
+ {{article}}
+ {% set brief = print_benchmark(article) %}
+ {% else %}
+ {% include "opening.html" %}
+
+ <section id="history" class="wrap chapter">
+  <div class="story">
+   <div class="kicker">01 &nbsp; / &nbsp; The starting point</div>
+   <h2>Five percent was close to a peak.</h2>
+   <p>The first clue is the starting year. When graduating classes shrink, UNC can get closer to 5% even while enrolling fewer North Carolinians.</p>
+   <p>The {{source('RES','September 2026 resolution')}} called 5% the “{{quotes.historic.quote}}” and pointed to the mid-1990s. Provost Magnus Egerstedt told Faculty Council that UNC “{{quotes.october.quote}}.”{{note(1)}} How typical was that share?</p>
+   <p>Chancellor Lee Roberts told {{source('PEW24','Public Ed Works')}}, “{{quotes.lee.quote}}” He later described an {{source('FC1226','annual decline')}}. The long-run decline against public HS diplomas is real, but it reversed several times. The ratio rose from {{n(2019,'pct_graduates','percent')}} in 2019 to {{n(2022,'pct_graduates','percent')}} in 2022, dipped in 2023, then rose in both 2024 and 2025.</p>
+   <p>Between 1989 and 1996, the number of public school graduates fell <b>{{m.fall_8996|one}}%</b>. Smaller classes were already arriving at high school. Ninth-grade enrollment fell from {{n(1989,'grade9')}} in fall 1985 to {{n(1994,'grade9')}} in 1990. Births had declined in the early 1970s, one reason to expect smaller classes. Migration and school completion mattered too.{{note(3)}}</p>
+   <p>From 1988 to 1996, Carolina enrolled <b>{{d[1988].residents-d[1996].residents}} fewer</b> resident first-years. Yet its ratio to public graduates rose from {{n(1988,'pct_graduates','percent')}} to {{n(1996,'pct_graduates','percent')}}. HS diplomas fell faster than enrollment.</p>
+   <p>The high across {{m.diploma_years|int}} years was <b>{{n(1997,'pct_graduates','percent')}} in 1997</b>. In 1993, the year {{source('MID90','Blaine cited')}}, the ratio was {{n(1993,'pct_graduates','percent')}}. The mid-1990s came close to 5% at {{m.pooled_9496|num('percent')}} for 1994–96. Across all ten years, {{m.entrants_9099|num}} resident entrants divided by {{m.diplomas_9099|num}} public graduates gives <b>{{m.pooled_9099|num('percent')}}</b>. Include private high schools in 1997 alone and the figure is {{n(1997,'pct_both_sectors','percent')}}.{{note(2)}}</p>
+  </div>
+  <div class="figures">
+   <figure class="bars">
+    <figcaption>UNC resident first-years per 100 NC public graduates</figcaption>
+    {% for y in (1997,2025) %}
+    <div class="bar"><div><b>{{y}}</b><strong>{{n(y,'pct_graduates','percent')}}</strong></div>
+    <div class="ruler"><span style="width:{{ d[y].pct_graduates*20 }}%"></span></div>
+    <small>{{n(y,'residents')}} first-years ÷ {{n(y,'graduates')}} graduates</small></div>
+    {% endfor %}
+    <p class="caption">Both bars use the same 5% scale. Annual diploma counts run through 2025.</p>
+   </figure>
+   {{figure('diplomas','Select a year to compare annual public HS diplomas with UNC entrants that fall. The last annual diploma count here is for 2025.')}}
+   {{figure('entrants','NC resident first-years, 1969–2026. The count excludes incoming transfers.')}}
+  </div>
+  <div class="wide">
+   <p class="definition"><b>What counts here?</b> We compare NC residents who enrolled as first-years at UNC each fall with NC public high school graduates that year. We exclude transfers. The board’s benchmark covers graduates more broadly. We can compare group sizes, but these records cannot tell us which graduates enrolled.{{note(2)}} <a href="#statements">Read the statements</a> or <a href="#meeting">explore the meeting guide</a>.</p>
+   <aside class="audit85" id="allison" aria-labelledby="year85">
+    <div>
+     <div class="kicker">Checking the claim &nbsp; / &nbsp; 1985</div>
+     <h3 id="year85">Did Carolina enroll 5% in 1985?</h3>
+     <p>Trustee Richard Allison recalled his public high school graduation year and said Carolina enrolled “{{quotes.allison.quote}}.” {{source('ALLISON','Hear the exchange at 4:03:44 ↗')}}</p>
+     <p><b>The resident count falls short.</b> UNC received {{n(1985,'resident_applications')}} in-state applications and offered admission to {{n(1985,'resident_acceptances')}}. {{n(1985,'residents')}} enrolled.</p>
+    </div>
+    <div class="math85">
+     <p><strong>{{n(1985,'pct_graduates','percent')}}</strong> {{n(1985,'residents')}} NC first-years ÷ {{n(1985,'graduates')}} public graduates</p>
+     <p><strong>{{(m.min_1985-d[1985].residents)|num}}</strong> more NC first-years would have brought UNC to 5%.</p>
+     <p>Reaching 5% of public graduates would have taken at least {{m.min_1985|num}} resident first-years. Including private school graduates would raise that threshold. Allison did not say how he calculated his figure.</p>
+     <p class="caption">{{source('U1985','UNC table 67, p. 137')}} · {{source('G81','Federal graduate count')}} · <a href="#meeting">Meeting guide</a></p>
+    </div>
+   </aside>
+   <div class="table-wrap">
+    <table class="bench"><caption>UNC–Chapel Hill and NC public HS diplomas, selected years</caption>
+     <thead><tr><th scope="col">Fall</th><th scope="col">NC first-years</th><th scope="col">Public graduates</th><th scope="col">Ratio</th></tr></thead>
+     <tbody>{% for y in (1985,1988,1990,1993,1996,1997,2005,2015,2025) %}<tr><th scope="row">{{y}}</th><td>{{linkcell(y,'residents')}}</td><td>{{linkcell(y,'graduates')}}</td><td><b>{{n(y,'pct_graduates','percent')}}</b></td></tr>{% endfor %}</tbody>
+    </table>
+   </div>
+   <p class="caption">Linked counts open the original source. The graduate series combines NCES, WICHE and NC DPI records.{{note(2)}}</p>
+  </div>
+ </section>
+
+ <section id="population" class="wrap chapter">
+  <div class="story">
+   <div class="kicker">02 &nbsp; / &nbsp; North Carolina since 1970</div>
+   <h2>NC’s population grew {{m.population_long|num}}%. Public ninth-grade enrollment grew {{m.ninth_long|num}}%.</h2>
+   <p>Blaine’s claim depends on what counts as keeping pace. From 1970 to 2025, North Carolina grew from {{pop[1970].population|num}} to {{pop[2025].population|num}} residents, an increase of <b>{{m.population_long|one}}%</b>. Enrollment in public ninth grade rose from {{pop[1970].ninth|num}} to {{pop[2025].ninth|num}}, up <b>{{m.ninth_long|one}}%</b>.{{note(10)}}</p>
+   <p>Compounded annually, that’s {{'%.2f'|format(m.population_rate_1970)}}% statewide and {{'%.2f'|format(m.grade9_rate_1970)}}% in ninth grade. For the same calendar years, 1997 to 2025, NC’s population grew {{m.population_recent|one}}% and public ninth grade grew {{m.ninth_recent|one}}%.</p>
+   <p><b>How far behind did UNC fall?</b> Over those same 28 years, Carolina’s in-state intake grew {{m.unc_change|one}}%. That was close to the state’s population growth and far short of the {{m.grad_change|one}}% increase in public HS diplomas.</p>
+   <p class="aside"><b>Why did the <a href="#growth">opening table</a> show {{m.ninth_change|one}}% growth?</b> It compares the ninth-grade classes that would typically graduate in 1997 and 2025. That shifts both counts back four years, to fall 1993 and fall 2021. The charts here compare the same calendar years for population and enrollment.</p>
+  </div>
+  <div class="figures">
+   {{figure("headcount","Fall counts cover 1970 through 2025. The separate blue circle shows cumulative 2025–26 registrations, including later arrivals.")}}
+   {{figure("pace","Both lines start at 100 in 1970. An index of 200 means the count doubled. The series use the same calendar year through 2025, the last common fall observation.")}}
+  </div>
+  <div class="wide pop-note">
+   <p><b>What do we know more recently?</b> In {{source('CCD2025','fall 2025')}}, NC reported <b>{{pop[2025].ninth|num}} public ninth graders</b>. Over the full 2025–26 school year, NC districts registered {{n(2026,'grade9_lea')}} ninth graders and charter and regional schools registered {{n(2026,'grade9_charter_regional')}}. That’s {{pop[2026].annual_registration|num}} across both groups. The state keeps students in this annual count after they leave. We show it separately and exclude it from the growth calculation.{{note(10)}}</p>
+  </div>
+ </section>
+
+ <section class="wrap chapter" id="graduates">
+  <div class="story">
+   <div class="kicker">03 &nbsp; / &nbsp; Who earns a diploma</div>
+   <h2>A higher graduation rate accounts for {{m.rate_share|num}}% of the increase in on-time graduates.</h2>
+   <p>NC public schools graduated {{(d[2026].on_time-d[2006].on_time)|num}} more students on time in 2026 than in 2006. About <b>{{m.rate_pupils|num}}</b> of those additional graduates reflect a higher completion rate. About <b>{{m.size_pupils|num}}</b> reflect a larger class.{{note(5)}}</p>
+   <p>NC DPI {{source('CFIRST','first reported a four-year cohort graduation rate in 2006')}}. It {{source('CMAN','tracks first-time ninth graders')}}, adds transfers in and removes documented transfers out, emigrations and deaths. Students who take longer than four years stay in the count.{{note(4)}}</p>
+   <p>From 2006 to 2026 the adjusted class grew <b>{{m.class_growth|one}}%</b>, from {{n(2006,"cohort")}} to {{n(2026,"cohort")}}. Its on-time graduates grew <b>{{m.on_time_growth|one}}%</b>, from {{n(2006,"on_time")}} to {{n(2026,"on_time")}}. The graduation rate rose from {{n(2006,'rate','rate')}} to {{n(2026,'rate','rate')}}.</p>
+   <p><b>How far back can we look?</b> We can compare annual public HS diplomas with the size of ninth grade four falls earlier. For every 100 earlier ninth graders, NC awarded <b>{{d[1969].pct_graduates_of_grade9|one}} HS diplomas in 1969</b> and {{d[1985].pct_graduates_of_grade9|one}} in 1985. These totals tell us how big the classes were. They cannot tell us who finished on time.{{note(2)}}{{note(9)}}</p>
+   <p><b>Here’s how both can be true.</b> From 1997 to 2025, public HS diplomas rose from {{d[1997].pct_graduates_of_grade9|one}} to {{d[2025].pct_graduates_of_grade9|one}} per 100 earlier ninth graders. UNC enrolled about three in-state first-years per 100 in both years. That works out to fewer UNC first-years per 100 graduates. <a href="#class-size">See the two counts together</a>.</p>
+   <p class="aside"><b>Which class is 2026?</b> Most students starting ninth grade in fall 2022 would finish in spring 2026. The fall census counted {{linkcell(2026,'grade9')}} public ninth graders, including repeaters. DPI’s adjusted class numbered {{n(2026,'cohort')}}. Of those, {{n(2026,'cohort_gap')}} had no regular diploma by the four-year deadline. Some may finish later. The <a href="#class-size">stacked chart</a> separates those outcomes from annual diploma totals.</p>
+  </div>
+  <div class="figures">
+    {{figure('classes','The gap counts students who had yet to graduate after four years. The scale starts at 60,000. Headcounts for 2010–12 are missing.')}}
+    {{figure('rate','Early estimate, 1969–1990, compares HS diplomas with earlier ninth grade. NCES estimates use three grades. DPI follows individual students from 2006–2026. Overlapping estimates can differ. See the source notes for years and definitions.')}}
+  </div>
+ </section>
+
+ {% include "requirements.html" %}
+
+ <section class="context" id="investment">
+  <div class="wrap">
+   <div class="kicker">05 &nbsp; / &nbsp; State budgets and national rankings</div>
+   <h2>Graduation rose as NC devoted less of its economy to schools.</h2>
+   <p class="intro">State and local K–12 revenue fell from <b>{{n(2006,'effort_pct','percent')}}</b> of North Carolina’s economy in 2006 to <b>{{n(2023,'effort_pct','percent')}}</b> in 2023. On this measure of funding effort, NC ranked <b>{{n(2023,'effort_rank')}}th of 50</b>. The average state devoted {{n(2023,'effort_us_mean','percent')}}.{{note(11)}}</p>
+   <div class="table-wrap ranking">
+    <table><caption>North Carolina’s spending choices and national standing</caption>
+     <thead><tr><th>Measure</th><th>Earlier</th><th>Interim</th><th>Latest cited</th></tr></thead>
+     <tbody>
+      {% for key,label,obs in [('textbooks','State textbook allotment per pupil',[(2009,''),(2015,''),(2026,'')]),('teacher_rank','Average teacher pay rank',[(2006,'th'),(2012,'th'),(2025,'rd')]),('education_rank','KIDS COUNT education rank',[(2012,'th'),(none,''),(2026,'th')])] %}
+      <tr><th scope="row">{{label}}</th>{% for y,suffix in obs %}<td>{% if y %}<small>{{y}}</small> {{source(d[y][key+'_src'],('$%.2f'|format(d[y][key])) if key=='textbooks' else (d[y][key]|int|string)+suffix)}}{% else %}—{% endif %}</td>{% endfor %}</tr>
+      {% endfor %}
+     </tbody>
+    </table>
+   </div>
+   <p class="caption">School years end in the year shown. The state sets a textbook amount per pupil in average daily membership. Values are in that year’s dollars. KIDS COUNT uses publication years and includes preschool, fourth-grade reading, eighth-grade math and high school graduation.{{note(11)}}</p>
+   <p class="intro">The state’s textbook allowance in 2026 was still well below its 2009 level, even before accounting for inflation. NC fell in the teacher pay rankings. Its broader KIDS COUNT education rank barely moved between the two editions, despite improvement in one of its components.</p>
+   <details id="funding" open>
+    <summary>Operating spending dipped, then recovered</summary>
+    <div class="pair">
+     <div><p>Counting federal, state and local funds in 2022–23 dollars, operating spending per pupil fell {{m.spending_dip|one}}% from {{n(2011,'spending','dollars')}} in 2010–11 to {{n(2014,'spending','dollars')}} in 2013–14. It reached {{n(2021,'spending','dollars')}} in 2020–21.{{note(7)}}</p>
+     <p>Spending can rise in real dollars while failing to keep pace with economic growth. State and local funding effort measures that second question. Neither comparison establishes the cause of the increase in graduation.</p></div>
+     {{figure('resources','School years are labeled by spring year. Current expenditures exclude capital costs.')}}
+    </div>
+   </details>
+   <details id="readiness" open>
+    <summary>Did college readiness rise too?</summary>
+    <div class="pair">
+     <div><p>ACT results were mixed. Among tested NC graduates, the share meeting the math benchmark fell six points from 2019 to 2025, while reading rose one point. Participation fell, changing the group being compared.{{note(8)}}</p>
+      <p>The SAT reached only {{d[2026].sat_participation}}% of NC graduates in 2026. Of those tested, {{d[2026].sat_both}}% met both benchmarks. A matched study identified {{n(2017,'system_minimum')}} public graduates meeting UNC System minimums in 2017. One class supplies no trend, and system eligibility alone tells us little about who succeeds at Chapel Hill.{{note(8)}}</p>
+     </div>
+     <table><caption>North Carolina ACT results</caption><thead><tr><th>Graduating class</th><th>2019</th><th>2025</th></tr></thead>
+      <tbody>{% for k,name in [('act_math','Math ≥ 22'),('act_reading','Reading ≥ 22'),('act_participation','Estimated participation')] %}
+       <tr><th scope="row">{{name}}</th>{% for y in [2019,2025] %}<td>{{source(d[y][k+'_src'],d[y][k]|string+'%')}}</td>{% endfor %}</tr>
+       {% endfor %}</tbody>
+     </table>
+    </div>
+   </details>
+  </div>
+ </section>
+
+ <section class="wrap closing" id="compare">
+  <div class="kicker">06 &nbsp; / &nbsp; Who counts</div>
+  <h2>HS diplomas rose. UNC stayed near three first-years per 100 ninth graders.</h2>
+  <p class="intro">Compare 1997 and 2025. For every 100 students in NC public ninth grade four falls earlier, the state awarded <b>{{d[1997].pct_graduates_of_grade9|one}} and {{d[2025].pct_graduates_of_grade9|one}} HS diplomas</b>, respectively. UNC enrolled the equivalent of <b>{{'%.2f'|format(d[1997].pct_grade9)}} and {{'%.2f'|format(d[2025].pct_grade9)}} residents</b>. These are comparisons of size. The separate orange bars include residents from private schools, home schools and earlier classes.{{note(9)}}</p>
+  {% include "stack.html" %}
+  <p class="caption">Tap a bar or choose a year. Select the DPI adjusted cohort to see four-year outcomes through 2026. <a href="#annual">See the underlying records</a>.{{note(4)}}{{note(10)}}</p>
+  <p class="aside"><b>Two gaps in 2025.</b> The {{n(2025,'grade9_gap')}} difference between the fall 2021 census and annual HS diplomas ({{n(2025,'pct_grade9_gap_of_grade9','percent')}}) compares different groups. In the adjusted cohort, {{n(2025,'cohort_gap')}} of {{n(2025,'cohort')}} students ({{n(2025,'pct_cohort_gap_of_cohort','percent')}}) had no diploma within four years. Neither number counts dropouts.{{note(4)}}</p>
+  <div id="benchmarks">
+   <h3 class="subhead">How many more seats would have matched 1997?</h3>
+   <p class="intro">From 1997 to 2025, resident enrollment grew {{m.unc_change|one}}%, the corresponding ninth-grade count grew {{m.ninth_change|one}}% and public HS diplomas grew {{m.grad_change|one}}%. Holding UNC’s 1997 ratio constant would have meant <b>{{m.historical_extra|num}} additional residents</b> in 2025 using ninth grade and <b>{{m.diploma_extra|num}} using public graduates</b>.{{note(9)}}</p>
+   <div class="table-wrap">
+    <table class="ratio-table">
+     <caption>UNC resident first-years per 100 people in each reference group</caption>
+     <thead><tr><th>Reference group</th><th>1997</th><th>2025</th><th>Change</th><th>Extra seats</th></tr></thead>
+     <tbody>
+     {% for label,key,gap,extra in [('Ninth graders four falls earlier','grade9',m.class_gap,m.historical_extra),('Public graduates that year','graduates',m.grad_gap,m.diploma_extra)] %}
+      <tr><th scope="row">{{label}}</th>
+      {% for y in (1997,2025) %}<td><strong>{{n(y,'pct_' ~ key,'percent')}}</strong><small>{{linkcell(y,key)}}</small></td>{% endfor %}
+      <td>−{{'%.2f'|format(gap)}} pp</td><td>{{extra|num}}</td></tr>
+     {% endfor %}
+     </tbody>
+    </table>
+   </div>
+   <p class="caption">Each percentage divides the same resident entering class ({{n(1997,'residents')}} in 1997, {{n(2025,'residents')}} in 2025) by the count below it. Changes are in percentage points (pp). We use unrounded ratios to estimate the additional seats.</p>
+  </div>
+  {{figure('ratios','Toggle a line, tap the chart or use the slider. Each line uses the same resident entering class. The trustees’ 5% goal refers to graduates.')}}
+  <div class="calculator">
+   <h3>Compare two entering classes</h3>
+   <p class="caption">Select any two years with both measures. Changes use unrounded values.</p>
+   <table id="calculator"><thead><tr><th>Fall entry</th>
+   {% for selected in [1997,2025] %}<th><select aria-label="{{'First' if loop.first else 'Second'}} comparison year">{% for y in years %}<option {% if y==selected %}selected{% endif %}>{{y}}</option>{% endfor %}</select></th>{% endfor %}<th>Change</th></tr></thead>
+   <tbody>{% for k,title in [('residents','NC first-years'),('graduates','Public graduates'),('pct_graduates','Per 100 graduates'),('grade9','Earlier ninth grade'),('pct_grade9','Per 100 ninth graders')] %}
+   <tr data-compare="{{k}}" class="{{'blue' if k=='pct_graduates' else ('rust' if k=='pct_grade9' else '')}}">
+    <th scope="row">{{title}}</th>
+    {% for y in [1997,2025] %}<td>{{n(y,k,'percent' if k.startswith('pct') else 'count')}}</td>{% endfor %}
+    <td>{{'%+.2f'|format(d[2025][k]-d[1997][k])+' pp' if k.startswith('pct') else (d[2025][k]-d[1997][k])|num}}</td>
+   </tr>{% endfor %}</tbody></table>
+   <p class="caption">pp = percentage points. Dashes mark missing counts. Annual graduation totals here end in 2025.</p>
+  </div>
+  <p class="intro">The ninth-grade ratio fell to {{n(2012,'pct_grade9','percent')}} in 2012. In 2026 the university enrolled {{n(2026,'residents')}} residents, equivalent to {{n(2026,'pct_grade9','percent')}} of the earlier ninth grade and {{n(2026,'pct_cohort','percent')}} of the adjusted cohort.{{note(9)}}</p>
+ </section>
+ {% include 'targets.html' %}
+ <section class="verdict">
+  <div class="wrap">
+   <div class="kicker">The decision</div>
+   <h2>Make the case for the extra seats.</h2>
+   <p>Roberts identified a decline relative to public HS diplomas through 2025. The picture changes when we count students at the start of high school. In 2026 UNC’s resident class was {{n(2026,'pct_grade9','percent')}} as large as the earlier ninth grade, above the 1997 ratio of {{n(1997,'pct_grade9','percent')}}.</p>
+   <p>North Carolina can choose to give more students an opportunity to attend Carolina. The trustees’ plan should say which students would gain access, how UNC will pay for instruction and what happens to course availability and time to degree. Provost Magnus Egerstedt identified the tradeoff between larger classes and “{{quotes.staff.quote}}.”{{note(1)}}</p>
+   <p>To measure access directly, link public school and university records. Report how many NC graduates apply, receive offers, enroll and finish, and how those outcomes vary across the state.</p>
+  </div>
+ </section>
+ {% include 'statements.html' %}
+ {% include 'meeting.html' %}
+ {% include 'notes.html' %}
+ {% endif %}
+</main>
+<footer class="wrap"><a href="#top">Back to top ↑</a><span>Independent analysis &nbsp; · &nbsp; December 2026</span></footer>
+</div>
+{% include 'print.html' %}
+<script id="values" type="application/json">{{datasets|tojson}}</script>
+{% if home %}
+{% include "evidence.html" %}
+{% endif %}
+<script>{{js|safe}}</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{% macro figure(name, foot='', printversion=false) %}
+{% set p=charts[name] %}{% set c=p.c %}
+<figure class="graphic g-{{ name }}" {% if not printversion %}{% if name=="rate" %}id="graduation-history" {% endif %}data-chart="{{ name }}" data-set="{{c.dataset}}" data-min="{{c.start}}" data-max="{{c.end}}" data-unit="{{c.unit}}"{% endif %}>
+  <figcaption>{{ c.title }}</figcaption>
+  {% if c.lines|length>1 %}
+  <div class="legend">
+  {% for line in c.lines %}
+    {% if name in ("ratios","rate","fixed") and not printversion %}<label class="{{line.color}}"><input type="checkbox" checked data-toggle="{{line.key}}">{{line.title}}</label>
+    {% else %}<span class="{{line.color}}"><i></i>{{line.title}}{% if c.right_axis %} ({{ 'right' if line.key == c.right_axis.key else 'left' }}){% endif %}</span>{% endif %}
+  {% endfor %}
+  </div>
+  {% endif %}
+  <svg viewBox="{{'-20 0 680' if c.right_axis else '0 0 600'}} {{p.h}}" role="img" aria-label="{{c.title}}, {{c.start}} through {{c.end}}. {% if name=='share' %}1997 peak {{d[1997].pct_graduates|num('percent')}}. {% endif %}{% for rule,level in p.rules %}{{rule.label}}. {% endfor %}{{foot}}">
+   {% if p.highlight %}<rect x="{{p.highlight[0]}}" y="18" width="{{p.highlight[1]}}" height="{{p.base-18}}" fill="#f9e8d7"/>{% endif %}
+   {% for label,v in p.yticks %}
+    <line class="grid {{ 'baseline' if loop.first else ('zero' if label=='0%' else '') }}" x1="60" x2="580" y1="{{v}}" y2="{{v}}"/><text x="50" y="{{v+4}}" text-anchor="end"{% if c.right_axis %} class="axis-left"{% endif %}>{{label}}</text>
+   {% endfor %}
+   {% for label,v in p.right_ticks %}
+    <text x="590" y="{{v+4}}" text-anchor="start" class="axis-right">{{label}}</text>
+   {% endfor %}
+   {% for t,h in p.xticks %}<text x="{{h}}" y="{{p.base+24}}" text-anchor="{{'end' if loop.last else 'middle'}}">{{t}}</text>{% endfor %}
+   {% for rule,level in p.rules %}<line class="rule" stroke="{{rule.color}}" x1="60" x2="580" y1="{{level}}" y2="{{level}}"><title>{{rule.label}}</title></line>{% endfor %}
+   {% if p.band %}<polygon points="{{p.band}}" fill="#fae1d1"/>{% endif %}
+   {% if name=='headcount' %}<circle cx="580" cy="{{p.tracks[1].points[0][2]}}" r="7" stroke="#095f9a" fill="none" stroke-width="1.8"/>{% endif %}
+   <line x1="{{p.initial}}" x2="{{p.initial}}" y1="12" y2="{{p.base}}" class="guide"/>
+   {% for t in p.tracks %}
+    <g data-track="{{t.line.key}}" class="{{t.line.color}}">
+     <path class="track" d="{{t.path}}"/>
+     {% for yr,x,y,v in t.points %}
+     {% if name=='share' and yr==1997 %}
+     <line class="peak-leader" x1="{{x}}" y1="{{y}}" x2="{{x+18}}" y2="{{y-22}}"/>
+     <text class="peak-label" x="{{x+22}}" y="{{y-17}}">{{yr}} · {{v}}</text>
+     {% endif %}
+     <circle class="point{% if yr==c.default %} active{% endif %}" data-year="{{yr}}" cx="{{x}}" cy="{{y}}" r="{{ 3 if c.end-c.start<25 else 2.35 }}"><title>{{ yr }} · {% if name=='awards' %}{{d[yr].graduates|num}} public HS diplomas · {{d[yr].residents|num}} UNC in-state first-years · {{d[yr].pct_graduates|num('percent')}}{% else %}{{t.line.title}} · {{v}}{% endif %}</title></circle>
+     {% endfor %}
+    </g>
+   {% endfor %}
+   {% if name in ('share','aligned','fixed') %}
+    {% for rule,level in p.rules %}
+     {# Keep the labels inside the gaps between points even on systems with wide fonts. #}
+     <text class="rule-label" x="{{ {'start':64,'middle':(60+520*rule.label_fraction)|round(2),'end':576}[rule.anchor] }}" y="{{level}}" dy="{{ '1.17em' if rule.anchor=='middle' else '-.43em' }}" text-anchor="{{rule.anchor}}" {% if name=='aligned' %}textLength="{{74 if loop.last else 99}}" lengthAdjust="spacingAndGlyphs" {% endif %}style="fill:{{rule.color}}">{{rule.label}}</text>
+    {% endfor %}
+   {% endif %}
+  </svg>
+  {% if not printversion %}
+  <div class="scrub"><input type="range" value="{{c.default}}" min="{{c.start}}" max="{{c.end}}" step="1" aria-label="Year for {{c.title}}"></div>
+  {% if name=='fixed' %}
+  <div class="pick-years" role="group" aria-label="Compare the peak, the 2017 exhibit, the latest diploma count and the 2026 estimates">
+   <span>Compare</span>
+   {% for year in (1997,2017,2025,2026) %}<button type="button" data-pick-year="{{year}}">{{year}}</button>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="reading" aria-live="polite" aria-atomic="true">
+    {% if name=='awards' %}
+    <table aria-label="Counts for the selected year">
+     <tbody><tr>
+      <th scope="row" class="yr">{{c.default}}</th>
+      {% for t in p.tracks %}
+      <td data-field="{{t.line.key}}" class="{{t.line.color}}"><small>{{t.line.title}}</small><strong>{{t.default}}</strong></td>
+      {% endfor %}
+     </tr></tbody>
+    </table>
+    <div data-field="pct_graduates" data-unit="percent">
+     <small>UNC in-state first-years ÷ public HS diplomas</small>
+     <strong>{{d[c.default].pct_graduates|num('percent')}}</strong>
+    </div>
+    {% else %}
+    <b class="yr">{{c.default}}</b>
+    {% for t in p.tracks %}<span data-field="{{t.line.key}}" class="{{t.line.color}}"><strong>{{t.default}}</strong><small>{{t.line.title}}</small></span>{% endfor %}
+    {% endif %}
+  </div>
+  {% if foot %}<p class="caption">{{ foot }}</p>{% endif %}
+  {% endif %}
+</figure>
+{% endmacro %}

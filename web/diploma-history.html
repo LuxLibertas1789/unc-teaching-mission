@@ -1,0 +1,44 @@
+{% set series = diploma_history %}
+{% set first = series.bars[0].year %}
+{% set last = series.bars[-1].year %}
+{% set selected = 1997 %}
+<figure class="graphic g-diploma-history" data-chart="diploma-history" data-set="annual" data-min="{{first}}" data-max="{{last}}" data-unit="count">
+ <figcaption>NC public high school diplomas and estimated class size, {{first}}–{{last}}</figcaption>
+ <div class="legend">
+  <span class="blue"><i></i>Public HS diplomas</span>
+  <span class="gap"><i></i>Gap to estimated class size</span>
+ </div>
+ <svg viewBox="0 0 600 242" role="img" aria-label="Each stack shows public HS diplomas and the difference up to the class size implied by the graduation measure. The method changes in 1991 and 2006. Use the year slider for counts and rates.">
+  {% for value,level in series.levels %}
+   {% set y = (212 - 180 * level)|round(2) %}
+   <line class="grid{% if loop.first %} baseline{% endif %}" x1="55" x2="585" y1="{{y}}" y2="{{y}}"/><text x="48" y="{{y+4}}" text-anchor="end">{{(value//1000) ~ 'k' if value else '0'}}</text>
+  {% endfor %}
+  {% for year,frac in series.ticks %}<text x="{{(60 + frac*520)|round(2)}}" y="233" text-anchor="middle">{{year}}</text>{% endfor %}
+  {% for label,boundary,center in series.methods %}
+   {% set split = (60 + 520*boundary)|round(2) %}
+   {% if not loop.first %}<line class="method-boundary" x1="{{split}}" x2="{{split}}" y1="4" y2="212"/>{% endif %}
+   <text class="method-label" x="{{(60+520*center)|round(2)}}" y="17" text-anchor="middle">{{label}}</text>
+  {% endfor %}
+  <line class="guide" x1="{{60+520*(selected-first)/(last-first)}}" x2="{{60+520*(selected-first)/(last-first)}}" y1="26" y2="212"/>
+  {% for bar in series.bars %}
+   {% set y = bar.year %}
+   {% set x = (60+bar.x*520-3.7)|round(2) %}
+   {% set top = (212-180*bar.total)|round(2) %}
+   {% set middle = (212-180*bar.diplomas)|round(2) %}
+   <g class="diploma-bar{% if y==selected %} active{% endif %}" data-year="{{y}}">
+    <title>{{y}} · {{n(y,'graduates')}} HS diplomas · {{n(y,'implied_class_size')}} estimated class size · {{d[y].class_basis_method}} {{n(y,'class_basis_rate','rate')}}</title>
+    <rect class="awarded" x="{{x}}" width="7.4" y="{{middle}}" height="{{(212-middle)|round(2)}}"/>
+    <rect class="remainder" x="{{x}}" width="7.4" y="{{top}}" height="{{(middle-top)|round(2)}}"/>
+   </g>
+  {% endfor %}
+ </svg>
+ <div class="scrub"><input type="range" value="{{selected}}" min="{{first}}" max="{{last}}" step="1" aria-label="Year for NC HS diplomas and estimated class size"></div>
+ <div class="reading" aria-live="polite" aria-atomic="true">
+  <b class="yr">{{selected}}</b>
+  <span class="blue" data-field="graduates"><strong>{{n(selected,'graduates')}}</strong><small>Public HS diplomas</small></span>
+  <span class="gap" data-field="implied_class_gap"><strong>{{n(selected,'implied_class_gap')}}</strong><small>Estimated gap</small></span>
+  <span data-field="implied_class_size"><strong>{{n(selected,'implied_class_size')}}</strong><small>Estimated class size</small></span>
+  <span data-field="class_basis_rate" data-unit="rate"><strong>{{n(selected,'class_basis_rate','rate')}}</strong><small>{{d[selected].class_basis_method}}</small></span>
+ </div>
+ <p class="caption">Each bar’s full height equals annual HS diplomas divided by that year’s graduation measure. Through 1990 this gives the ninth-grade count four falls earlier. We use the {{source('AF06','federal estimate')}} from 1991 to 2005 and {{source('CWEB','North Carolina’s four-year rate')}} from 2006 on. The dashed lines mark those changes. <a href="#graduates">Compare the methods.</a></p>
+</figure>

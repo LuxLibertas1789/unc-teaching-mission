@@ -1,0 +1,4 @@
+<div class="study-links" role="group" aria-label="Reproduce the analysis">
+ <a href="{{repository_url}}">View the project on GitHub</a>
+ {% for label, url in study_links.items() %}<a href="{{url}}">{{label}}</a>{% endfor %}
+</div>

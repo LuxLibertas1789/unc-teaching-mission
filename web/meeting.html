@@ -1,0 +1,65 @@
+{% set ref_names = {'U1985':'1985 table','U1993':'1993 table','G81':'NC graduates','N98':'NCES','POP':'Census','E70':'1970 fall survey','CCD2025':'NCES 2025','W24':'WICHE','RES':'Resolution p. 1','RES2':'Resolution p. 2','U2026':'2026 census','U2025':'2025 census','U05':'UNC System','ORRSEP':'Sept. 4 slides','CENSUS26':'UNC announcement','MODEL':'Planning slide','SEPT26':'Chapelboro','WUNC':'WUNC','BLAINE':'News & Observer','GROUP':'Working group','RALLY':'Faculty response','BED27':'Housing response','STORIES24':'Student remarks','HOMESCHOOL':'NC home schools','SUBSET':'Test scores','FIRST24':'Entering class','MIRROR':'Model discussion','MOTION':'Revised motion','DELIVERY':'Roberts on timing','GOV23':'Board approval','TEACHING':'Class sizes','TENURE23':'Hiring faculty','RESEARCH23':'Research faculty','HOMECOUNT':'Home school estimate','REG23':'Registration','PLANNER':'Course planning','PIT':'Campus space'} %}
+<section id="meeting" class="wrap closing" aria-labelledby="meeting-title">
+ <div class="kicker">Board of Trustees &nbsp; / &nbsp; September 23–24, 2026</div>
+ <h2 id="meeting-title">What evidence did the trustees hear before they voted?</h2>
+ <p class="intro">The strongest case for growth was the number of qualified North Carolinians UNC turns away. The claim that 5% was once routine is harder to support. And the people responsible for classrooms and housing described constraints that would last through the first years of expansion.</p>
+ <div class="meeting-highlights">
+  <div>
+   <h3>Who was on the waitlist?</h3>
+   <p>Jim Blaine said of waitlisted and enrolled students, “{{quotes.hairs.quote}}.” The {{source('RES','resolution')}} describes about 2,000 NC students per year who were waitlisted and ultimately received no offer. Its 62% test statistic covers only score submitters. We don’t know how many submitted or how many would enroll.</p>
+   <a href="#clip-WAITLIST">Hear Blaine and check the numbers ↓</a>
+  </div>
+  <div>
+   <h3>Where did 3.2% come from?</h3>
+   <p>The board’s example assumes 125,000 graduates. Divide the {{source('U2026','fall census count')}} of {{n(2026,'residents')}} residents by 125,000 and the result is <b>{{m.board_base_pct|num('percent')}}</b>. The board gives 3.2% for 2026 without identifying the precise class or graduate count behind it.</p>
+   <a href="#clip-NORM">Compare the vote with the resolution ↓</a>
+  </div>
+  <div>
+   <h3>When will beds be ready?</h3>
+   <p>In 2027, trustees want {{plan[2027].low_extra|num}}–{{plan[2027].high_extra|num}} more NC first-years. Nathan Knuffman said new housing would mostly replace beds coming offline until about 2030. Upperclass students could be the first to feel the squeeze.</p>
+   <a href="#clip-BED27">Follow the housing exchange ↓</a>
+  </div>
+ </div>
+ <blockquote>“{{quotes.success.quote}}”</blockquote>
+ <p class="attribution">Devin Duncan, student body president and trustee &nbsp;·&nbsp; {{source('SUCCESS23','Sept. 23 at 3:27:28 ↗')}}</p>
+ <h3 class="finder-title">Find a passage in the public record</h3>
+ <p class="caption">We reviewed the full public captions for the <a href="https://www.youtube.com/watch?v=ZH6fJWlZWSI">committee meetings on Sept. 23</a> and the <a href="https://www.youtube.com/watch?v=NlKT2tJJ23Q">full board on Sept. 24</a>. This guide covers {{passage_count}} relevant passages, including {{excerpt_count}} short quotations. Quotation marks indicate excerpts. The other remarks are summaries. Each timestamp opens the recording, sometimes a few seconds before the quoted words.</p>
+ <div id="guide-controls" hidden>
+  <label>Speaker<select id="guide-speaker"><option value="">All speakers</option>{% for person in speakers %}<option>{{person}}</option>{% endfor %}</select></label>
+  <label>Search the guide<input id="guide-query" type="search" placeholder="e.g. 1985, beds, waitlist"></label>
+  <label class="quote-only"><input id="guide-quotes" type="checkbox"> Direct quotes only</label>
+  <button type="button" class="button" id="guide-reset">Reset</button>
+ </div>
+ <div class="guide-actions">
+  <span id="guide-count" role="status">{{passage_count}} passages</span>
+  <button type="button" id="guide-toggle" hidden>Expand all</button>
+  <a download="meeting.csv" href="data:text/csv;base64,{{downloads['meeting.csv']}}">Download guide with links ↓</a>
+ </div>
+ <div id="passages">
+ {% for topic,group in topics.items() %}
+  <details class="transcript-group" id="topic-{{loop.index}}"{% if loop.first %} open{% endif %}>
+   <summary>{{topic}} <small>{{group|length}}</small></summary>
+   {% for row in group %}
+   <article id="clip-{{row.source_id}}" data-person="{{row.speaker}}" class="passage">
+    <div class="who">
+     <b>{{row.speaker}}</b>
+     <small>{{row.role}}</small>
+     {{source(row.source_id,'Sept. ' ~ row.date[-2:] ~ ' · ' ~ row.timestamp ~ ' ↗')}}
+    </div>
+    <div>
+     <h4>{{row.subject}}</h4>
+     {% if row.quote %}<p class="excerpt">“{{row.quote}}”</p>{% endif %}
+     <p>{{row.summary}}</p>
+    </div>
+    <div class="examine">
+     <b>What we can check</b>
+     <p>{{row.analysis}}</p>
+     {% for code in row.references.split(',') if code %}<a href="{{sources[code].url}}" title="{{sources[code].title}}">{{ref_names.get(code,'Related exchange') ~ ' ↗'}}</a>{% if code == 'U05' %} · <a href="#fn2">Annual tables</a>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}
+    </div>
+   </article>
+   {% endfor %}
+  </details>
+ {% endfor %}
+ </div>
+ <p class="caption">The CSV follows the meetings in time order and keeps the speaker’s words, the summary and the analysis in separate columns. Meeting dates are local to Chapel Hill. We checked key excerpts against the audio and standardized punctuation, numbers and repeated words. We label group discussions by role when the speaker is unclear. The recordings cover public sessions only.</p>
+</section>

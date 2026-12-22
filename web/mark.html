@@ -1,0 +1,15 @@
+{% macro well_lines(icon=false) -%}
+   <path d="M4.5 10.5C9-1.5 31-1.5 35.5 10.5Q20 6 4.5 10.5ZM5 11l1.5 3Q20 10 33.5 14l1.5-3"/>
+   <path d="M12 8.8Q14 2 20 1.5Q26 2 28 8.8" stroke-width="{{ 2 if icon else 1.2 }}"/>
+   <path d="M8 14v17m7-18V32m10-19V32m7-18V31" stroke-width="{{ 3.3 if icon else 2.4 }}"/>
+   <path d="M6 31h4m3 1h4m6 0h4m3-1h4M18 26.5h4L20 28zM20 28v4"/>
+   <path d="M6 31Q-4 35 10 37.8M34 31q10 4-4 6.8M3 42l12.5-7.5h9L37 42M9 42h22"/>
+{%- endmacro %}
+{% set favicon -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2 48 48">
+  <rect x="-4" y="-2" width="48" height="48" rx="9" fill="#13294b"/>
+  <g fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    {{well_lines(icon=true)}}
+  </g>
+</svg>
+{%- endset %}

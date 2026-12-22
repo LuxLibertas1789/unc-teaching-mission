@@ -1,0 +1,20 @@
+{% macro cite(source, note, words) -%}
+<a href="{{sources[source].url}}" data-evidence="{{note}}">{{words}}</a>
+{%- endmacro %}
+<section id="diligence" aria-labelledby="diligence-title"{% if full %} class="wrap"{% endif %}>
+ <h2 id="diligence-title" data-copy="diligence">Did the UNC Trustees exercise the diligence required of them?</h2>
+ <p data-copy="duty">{{cite('BOARDPOL','care','UNC System policy')}} requires trustees to exercise “{{cite('BOARDPOL','prudence','care, skill, prudence, and diligence')}}” in carrying out their <b>fiduciary responsibilities</b>.</p>
+ <p data-copy="request"><b>In {{cite('DECK','briefing','September 2026')}}, Carolina’s trustees requested an increase of {{cite('RES2','expansion','as much as ' ~ (plan[2030].high_change|round|int) ~ '%')}} in annual in-state first-year enrollment over four years.</b></p>
+ <p class="public-basis" data-copy="justification"><b>A central justification was the restoration of a purported {{cite('RES','historic_basis','historic norm')}} that 57 years of enrollment data do not substantiate.</b></p>
+ <div class="public-questions">
+  <p data-copy="inquiry">What historical, demographic, financial and educational analyses did the {{cite('BOARDPOL','inquiry','trustees review')}} before {{cite('MINUTES','discussion','adopting these targets')}}?</p>
+  <p data-copy="sufficiency">Were those analyses sufficient to establish that the proposed expansion serves the best interests of the University and the people of North Carolina?</p>
+ </div>
+ <p class="public-close" data-copy="public_case">Given the magnitude and lasting consequences of this decision, the public deserves to see that work.</p>
+{% if not full %}
+ <div class="report-links">
+  <a href="report.html" class="report">Explore the full report →</a>
+  <a href="brief.pdf" download="brief.pdf">Full report PDF ↓</a>
+ </div>
+{% endif %}
+</section>

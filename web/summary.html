@@ -1,0 +1,124 @@
+{% from "mark.html" import well_lines, favicon %}
+{% set t = summary_text %}
+{% macro excerpt(key) %}
+{% set q = summary.quotes[key] %}
+<blockquote><p>{{q.words}}</p><cite><a href="{{sources[q.source].url}}">{{q.attribution}}</a></cite></blockquote>
+{% endmacro %}
+{% macro chart(key) %}
+{% set note = "periods" if key == "ratio" else key %}
+<figure data-chart="{{key}}">{{summary.charts[key]|safe}}
+ <figcaption><a class="chart-note" href="report.html#{{sections[note]}}" data-evidence="{{note}}" aria-label="Sources and methods for {{evidence.notes[note].title}}">Sources &amp; methods</a></figcaption>
+</figure>
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{t.title}} | UNC enrollment executive summary</title>
+<meta name="description" content="Three claims about Carolina’s enrollment growth checked against North Carolina public school data going back to 1969.">
+<meta name="theme-color" content="#13294b">
+{% if source_url %}<link rel="canonical" href="{{public_url}}">{% endif %}
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,{{favicon|urlencode}}">
+<style>{% include 'fonts.css' %}{% include 'summary.css' %}{% include 'evidence.css' %}</style>
+</head>
+<body>
+<div class="screen">
+<header><div class="wrap">
+ <a href="index.html"><svg viewBox="0 0 40 44" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{well_lines()}}</svg>2026 UNC Enrollment Growth Data</a>
+ <a href="report.html">Full report →</a>
+</div></header>
+<main class="wrap">
+ <div class="tools"><span>Executive summary &nbsp; / &nbsp; December 2026</span>
+ <nav><a href="#sources">Sources</a><a class="main-download" download="summary.pdf" href="data:application/pdf;base64,{{pdf}}">Summary PDF ↓</a></nav></div>
+ <section>
+  <div class="summary-title">
+   <h1>{{t.title}}</h1>
+   <figure class="old-well">
+    {% include "well.svg" %}
+    <figcaption><span lang="la">Lux Libertas</span>
+     <a href="{{sources.LUX.url}}">Light and Liberty</a>
+    </figcaption>
+   </figure>
+  </div>
+  <h2>{{t.growth}}</h2>
+  {{excerpt("blaine")}}
+  <div class="pair"><p>{{t.growth_detail}} <strong>{{t.growth_result}}</strong></p>{{chart("growth")}}</div>
+ </section>
+ <section>
+  <h2>{{t.norm}}</h2>
+  {{excerpt("lee_oct")}}{{excerpt("return_to_norm")}}
+  <h3>{{t.distinction}}</h3><p>{{t.basis}}</p>
+  <p><b>{{t.answer}}</b> {{t.coverage}}</p>
+  <div id="record">
+   <p>{{t.count}}</p>
+   <div class="dates">
+    {% for key,date in record.items() %}
+    <a href="{{sources[quotes[key].source_id].url}}" aria-label="{{quotes[key].speaker}}, {{date}}">{{date}}</a>
+    {% endfor %}
+   </div>
+   <details><summary>Read all six excerpts</summary>
+   <p>Each linked appearance counts once. This is a minimum based on the excerpts reviewed.</p>
+   <ul>{% for key,date in record.items() %}{% set q=quotes[key] %}
+    <li><a href="{{sources[q.source_id].url}}">{{q.speaker}}, {{date}}</a> &nbsp; “{{q.quote}}”</li>{% endfor %}
+   </ul>
+   </details>
+  </div>
+ </section>
+ <section>
+  <h2>{{t.peak}}</h2>
+  {{excerpt("three_decades")}}{{excerpt("lee_board")}}
+  <h3>{{t.share}}</h3>
+  <div class="pair">
+   <div>
+    <h3>{{t.dip}}</h3>
+    <p><strong>{{t.dip_lead}}</strong></p>
+    <p>{{t.dip_peak}} <b>{{t.dip_peak_share}}</b> {{t.dip_detail}}</p>
+    <p><strong>{{t.dip_result}}</strong></p>
+   </div>
+   {{chart("graduates")}}
+  </div>
+  <div class="pair standards">
+   <h3>{{t.rates}}</h3>
+   <p>{{t.rate_detail}}</p>
+   {{chart("rates")}}
+  </div>
+  <div class="pair"><p>{{t.ready}} <strong>{{t.ready_result}} {{t.ready_benchmark}}</strong></p>{{chart("readiness")}}</div>
+ </section>
+ <section>
+  <h2>{{t.question}}</h2>
+  <div class="pair"><div><p>{{t.ratio}}</p><p><strong>{{t.decades}}</strong></p></div>{{chart("ratio")}}</div>
+ </section>
+ <section class="conclusion">
+  <h1>{{t.mission}}</h1>
+  <h2>{{t.pride}}</h2>
+ </section>
+ {{governance|safe}}
+ <section id="sources">
+  <h2>Sources and public statements</h2>
+ {% include 'study-links.html' %}
+  <p>Use the source IDs in the <a download="annual.csv" href="data:text/csv;base64,{{downloads['annual.csv']}}">annual data</a> and <a download="population.csv" href="data:text/csv;base64,{{downloads['population.csv']}}">population data</a> to find each year’s entry in the <a download="sources.csv" href="data:text/csv;base64,{{downloads['sources.csv']}}">full source register</a>.</p>
+  {% for heading,items in groups.items() %}
+  <details><summary>{{heading}}</summary><ul>{% for key,label in items.items() %}
+  <li><a href="{{sources[key].url}}">{{label}}</a></li>{% endfor %}</ul></details>
+  {% endfor %}
+ </section>
+</main>
+<footer class="wrap">{% include 'license.html' %}</footer>
+</div>
+<div class="print">{{brief|safe}}</div>
+{% include "evidence.html" %}
+<script>
+// Preserve bookmarks and links from earlier PDFs that used the root for the full report.
+const reportSections = new Set({{report_ids|tojson}});
+function forwardReportLink() {
+ const id = location.hash.slice(1);
+ if (reportSections.has(id) && !document.getElementById(id)) {
+  location.replace("report.html" + location.search + location.hash);
+ }
+}
+forwardReportLink();
+window.addEventListener("hashchange", forwardReportLink);
+if (location.protocol.startsWith("http")) document.querySelector(".main-download").href = "summary.pdf";
+</script>
+</body></html>

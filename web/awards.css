@@ -1,0 +1,34 @@
+.g-awards .legend {justify-content:space-between; gap:6px 16px}
+.g-awards .legend .rust i {height:0; border-top:3px dashed; background:none}
+.g-awards .track {stroke-width:2.6}
+.g-awards .rust .track {stroke-dasharray:7 5}
+.g-awards svg .axis-left {fill:var(--blue); font-weight:650}
+.g-awards svg .axis-right {fill:var(--rust); font-weight:650}
+.g-awards .point:not(.active) {r:3.2}
+.g-awards .blue .point.active {r:8; stroke-width:1.5}
+.g-awards .rust .point.active {r:5.5}
+/* The plot starts 80 units into a 680-unit viewBox. Center the thumb on each end. */
+.g-awards .scrub {padding-inline:calc(100% * 80 / 680 - 7.5px)}
+.g-awards .reading {display:block; padding:0; border:0}
+.g-awards .reading .yr {width:18%; border-right:0; padding-right:0}
+.g-awards .reading td {vertical-align:bottom; white-space:normal}
+.g-awards .reading small {display:block; margin:0; line-height:1.3}
+.g-awards .reading strong {font-size:21px}
+.g-awards .reading [data-field="pct_graduates"] {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:9px 12px;
+  background:#edf5fb;
+  gap:10px;
+}
+.g-awards .reading [data-field="pct_graduates"] small {font-size:14px; font-weight:600}
+.g-awards .reading .formula:not(:empty) {display:none}
+@media (max-width:600px) {
+  .benchmark .g-awards svg text {font-size:20px; letter-spacing:-.03em}
+  .g-awards .reading strong {font-size:18px}
+  .g-awards .reading [data-field="pct_graduates"] small {font-size:13px}
+  .g-awards .legend {font-size:12px; gap:4px}
+  .g-awards .legend span {width:48%; line-height:1.35}
+  .g-awards .legend .rust {text-align:right}
+}

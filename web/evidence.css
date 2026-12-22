@@ -1,0 +1,137 @@
+.study-links {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:8px 24px;
+  margin:18px 0;
+  padding:14px 18px;
+  border-left:4px solid #4b9cd3;
+  background:#edf5fb;
+  font-size:16px;
+}
+.study-links a {font-weight:700;color:#2c5080}
+.study-links a:first-child {color:#13294b;margin-right:auto}
+@media(max-width:640px) {
+  .study-links {display:grid;grid-template-columns:1fr;gap:0}
+  .study-links a {padding:6px 0}
+}
+.evidence-value {
+  appearance: none;
+  display: inline;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.evidence-value:hover {text-decoration-style: solid}
+html:has(#evidence[open]) {overflow: hidden}
+#evidence {
+  --inset: clamp(18px, 5vw, 32px);
+  width: min(600px, 94vw);
+  max-height: 88vh;
+  max-height: 88dvh;
+  border: none;
+  padding: 0;
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 16px 60px #00192c4d;
+  overscroll-behavior: contain;
+  scroll-padding-top: 74px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+#evidence::backdrop {background: rgb(9 31 48 / 55%)}
+.evidence-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  padding: 9px var(--inset);
+}
+.evidence-head .kicker {margin: 0}
+.evidence-head button {
+  color: var(--ink);
+  background: transparent;
+  font: 600 14px var(--font);
+  border: none;
+  border-radius: 5px;
+  padding: 6px 10px;
+  margin-right: -10px;
+  cursor: pointer;
+  min-height: 42px;
+}
+.evidence-head button:hover {background: #edf5fb}
+.evidence-head button span {font-size: 21px; vertical-align: -1px; margin-left: 4px}
+.evidence-body {padding: 24px var(--inset)}
+#evidence h2 {font-size: clamp(26px, 5vw, 35px); margin: 0 0 16px; line-height: 1.1}
+#evidence blockquote {
+  padding-left: 16px;
+  border-left: 3px solid var(--blue);
+  font-size: 22px;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+#evidence h3 {font-size: 16px; margin: 22px 0 12px}
+#evidence ul {padding: 0; list-style: none; font-size: 14px}
+#evidence li + li {margin-top: 14px}
+#evidence li p {margin: 6px 0 0; color: #354f61}
+#evidence .references iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  border: 0;
+  border-radius: 6px;
+  background: #101820;
+  margin: 10px 0;
+}
+#evidence a {font-weight: 580; text-decoration-color: #92b6c9}
+#evidence .watch-clip {
+  display: block;
+  width: fit-content;
+  margin: 10px 0;
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+#evidence .watch-clip:hover {background: var(--ink)}
+.evidence-downloads {display: flex; gap: 6px 20px; flex-wrap: wrap; margin: 20px 0; font-size: 14px}
+#evidence details {border-bottom: 0}
+#evidence summary {font-size: 15px; padding: 14px 0 0}
+#evidence summary small {display: block; color: var(--muted); font-weight: normal; letter-spacing: 0}
+#evidence .files {margin-top: 14px}
+#evidence .files li + li {margin-top: 8px}
+@media print {
+  #evidence, #evidence::backdrop {display: none}
+  html:has(#evidence[open]) {overflow: visible}
+}
+
+#graduation-standards {scroll-margin-top:24px}
+#graduation-standards a {text-decoration-color:var(--carolina);text-underline-offset:.13em;text-decoration-thickness:.05em}
+#graduation-standards a:hover {text-decoration-color:currentColor}
+#evidence .policy-change {border-left:3px solid var(--carolina);padding-left:14px}
+#evidence .policy-change strong {font-size:16px}
+#evidence .policy-change p {font-size:15px;margin:4px 0}
+
+/* Shared closing section in both editions. */
+#diligence {padding-block:clamp(36px,5vw,64px);border-bottom:1px solid #b7d7ed}
+#diligence h2 {color:#13294b;font:400 clamp(2rem,4vw,3.15rem)/1.12 var(--serif);letter-spacing:-.025em;max-width:33ch;text-wrap:balance;margin:0 0 26px}
+#diligence p {max-width:78ch;margin:1em 0;line-height:1.62;text-wrap:pretty}
+#diligence a[data-evidence] {color:#2c5080;text-decoration:underline dotted;text-underline-offset:.2em}
+#diligence a[data-evidence]:is(:hover,:focus-visible) {text-decoration-style:solid}
+#diligence .public-questions {margin:28px 0;border-left:4px solid #4b9cd3;padding-left:clamp(16px,2.5vw,28px)}
+#diligence .public-questions p {max-width:70ch;font:400 clamp(1.19rem,2vw,1.4rem)/1.42 var(--serif);margin:.65em 0}
+#diligence .public-close {max-width:68ch;color:#13294b;font-weight:700;margin:0}
+#diligence .report-links {margin-top:30px}

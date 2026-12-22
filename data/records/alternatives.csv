@@ -1,0 +1,6 @@
+year,measure,alternate,source_id,selected,selected_source,reason
+1969,graduates,67287,ALT6970,67264,G6970,Federal table 9 separates regular graduates from equivalency certificates
+1970,graduates,67564,ALT6970,68886,G6970,Federal table 9 excludes equivalencies and agrees with the later NCES count
+1996,residents,2662,ALT96,2661,U1996,UNC System table 67 agrees with attachment 3 of U05
+2010,graduates,88704,ALT10,86687,W24,Keep the same WICHE reporting vintage across 2009 through 2019
+2026,residents,4294,BLAINE,4299,U2026,Use the UNC System census table for enrollment and press coverage for quotations

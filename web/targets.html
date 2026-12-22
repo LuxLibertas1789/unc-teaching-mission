@@ -1,0 +1,51 @@
+{% set t=plan[2030] %}
+<section class="wrap closing" id="targets">
+ <div class="kicker">07 &nbsp; / &nbsp; The trustees’ proposal</div>
+ <h2>The trustees want {{t.low_change|num}}–{{t.high_change|num}}% more NC first-years by 2030.</h2>
+ <p class="intro">The board requested {{t.low|num}} to {{t.high|num}} new in-state first-years in fall 2030. That would add <b>{{t.low_extra|num}} to {{t.high_extra|num}} students to one entering class</b> compared with the {{n(2026,'residents')}} who enrolled in 2026. Meanwhile, the public ninth grade that corresponds to the 2030 entering class is projected to be {{m.grade9_projected_decline|one}}% smaller than the one that corresponds to 2026.{{note(12)}}</p>
+ <div class="pop-note" id="model">
+  <h3>The trustees went further than UNC’s fastest scenario.</h3>
+  <p>Jim Blaine said the proposal “{{quotes.mirrors.quote}}” in the presentation. {{source('MIRROR','Hear him at 3:42:41')}}. UNC’s {{source('MODEL','comparison slide')}} shows how close it came. Even the bottom of the trustees’ range called for <b>{{plan[2027].low_above_3B|num}} more resident first-years in 2027 and {{plan[2028].low_above_3B|num}} more in 2028</b> than the fastest scenario.</p>
+  <div class="table-wrap"><table><caption>NC resident first-years under the September plans</caption>
+   <thead><tr><th>Plan</th><th>Fall 2027</th><th>Fall 2028</th></tr></thead>
+   <tbody>
+    {% for key,label in [('1B','Scenario 1B'),('2B','Scenario 2B'),('3B','Scenario 3B')] %}
+    <tr><th scope="row">{{label}}</th>{% for year in (2027,2028) %}<td>{{plan[year]['model_' ~ key ~ '_residents']|num}}</td>{% endfor %}</tr>
+    {% endfor %}
+    <tr class="focus"><th scope="row">Trustees’ range</th>{% for year in (2027,2028) %}<td>{{plan[year].low|num}}–{{plan[year].high|num}}</td>{% endfor %}</tr>
+   </tbody>
+  </table></div>
+  <p class="caption">These are the in-state first-year counts in UNC’s three accelerated scenarios. The <a href="#sources">outlook download</a> includes each scenario on the slide, which ends in 2028.</p>
+ </div>
+ <p class="intro">At the 1997 ratio of {{n(1997,'pct_grade9','percent')}}, UNC would take about <b>{{t.at_1997_ratio|num}}</b> NC first-years in 2030. The trustees’ request is equivalent to <b>{{'%.2f'|format(t.low_grade9_pct)}}–{{t.high_grade9_pct|num('percent')}}</b> of the earlier public ninth grade. That is well above the historical benchmark.</p>
+ {{figure('targets','The shaded range marks the trustees’ four annual targets. The blue line models steady growth to 5% of public HS diplomas by 2034. The first blue point uses observed counts. Years after 2030 have no numerical board range.')}}
+ <div class="table-wrap target-table" tabindex="0" aria-label="Annual trustee targets and alternative growth path">
+  <table>
+   <caption>Resident entering classes under two growth plans</caption>
+   <thead><tr><th>UNC fall</th><th>Public ninth grade<br>four falls earlier</th><th>2034 path</th><th>Trustees’<br>request</th><th>Request as %<br>of grade 9</th><th>Extra seats<br>above path</th></tr></thead>
+   <tbody>
+   {% for y in range(2026,2035) %}{% set r=plan[y] %}
+    <tr{% if y==2030 %} class="focus"{% endif %}>
+     <th scope="row">{{y}}</th><td>{{r.grade9|num}} <small>({{r.grade9_fall}}{{" forecast" if r.grade9_status=="projected" else ""}})</small></td>
+     <td>{{r.path|num}}{% if y==2026 %} <small>actual</small>{% endif %}</td>
+     {% if r.low %}
+       <td>{{r.low|num}}–{{r.high|num}}</td>
+       <td>{{'%.2f'|format(r.low_grade9_pct)}}–{{r.high_grade9_pct|num('percent')}}</td>
+       <td>{{r.low_gap|num}}–{{r.high_gap|num}}</td>
+     {% else %}<td>—</td><td>—</td><td>—</td>{% endif %}
+    </tr>
+   {% endfor %}
+   </tbody>
+  </table>
+ </div>
+ <p class="caption">The 2026 row pairs actual UNC enrollment with fall 2022 grade nine. Ninth-grade counts through the 2029 entry year are observed. For 2030 onward, we use WICHE’s 2024 projections. The change from 2029 to 2030 crosses that boundary. A dash indicates no numerical range in the resolution. Scroll the table horizontally on narrow screens.{{note(12)}}</p>
+ <div class="scenarios">
+  <div><h3>A slower path to 5% of public graduates</h3>
+   <p>Start with {{plan[2026].path|num}} in-state first-years and grow at a constant rate to {{plan[2034].path|num}} in 2034, when WICHE projects {{plan[2034].public|num}} public graduates. This illustration reaches {{t.path|num}} in 2030. The board wants <b>{{t.low_gap|num}} to {{t.high_gap|num}} more</b> by then. At the 2034 endpoint, the model equals {{plan[2034].path_grade9_pct|num('percent')}} of the earlier public ninth grade.</p>
+  </div>
+  <div><h3>The board’s broader benchmark</h3>
+   <p>When {{source('BAKER','Kristin Baker questioned the pace of high school growth')}}, {{source('BASE','Blaine said he held the estimate at 125,000 graduates')}}. At that size, 5% means {{t.high|num}} students, the top of the {{source('RES2','board’s range')}}. WICHE projects {{t.combined|num}} public and private graduates in 2030, including {{t.public|num}} public graduates. Their requested class equals <b>{{'%.2f'|format(t.low_combined_pct)}}–{{t.high_combined_pct|num('percent')}}</b> of that combined total. The figures compare sizes and add no separate homeschool count.{{note(12)}}</p>
+  </div>
+ </div>
+ <p class="pop-note"><b>Which students did the plans count?</b> In September, {{source('ACCEL23','James Orr said')}} UNC was on track to reach its earlier campus goal in 2032, two years early. That plan covered multiple class years. The trustees’ annual targets count new NC first-years each fall.{{note(1)}}</p>
+</section>

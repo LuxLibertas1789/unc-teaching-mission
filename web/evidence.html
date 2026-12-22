@@ -1,0 +1,20 @@
+<dialog id="evidence" aria-labelledby="evidence-title">
+ <div class="evidence-head">
+  <span class="kicker">Sources &amp; methods</span>
+  <form method="dialog"><button autofocus aria-label="Close source notes">Close <span aria-hidden="true">×</span></button></form>
+ </div>
+ <div class="evidence-body">
+  <h2 id="evidence-title"></h2>
+  <blockquote></blockquote>
+  <p class="explanation"></p>
+  <h3>Original sources and preparation</h3>
+  <ul class="references"></ul>
+  <div class="evidence-downloads"></div>
+  <details>
+   <summary>Data and code{% if source_url %} on GitHub{% endif %}</summary>
+   <ul class="files"></ul>
+  </details>
+ </div>
+</dialog>
+<script id="source-notes" type="application/json">{{evidence|tojson}}</script>
+<script>{% include "evidence.js" %}</script>

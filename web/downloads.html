@@ -1,0 +1,18 @@
+ <div class="links">
+  <a class="button" download="annual.csv" href="data:text/csv;base64,{{downloads['annual.csv']}}">Annual data ↓</a>
+  <a class="button" download="population.csv" href="data:text/csv;base64,{{downloads['population.csv']}}">Population ↓</a>
+  <a class="button" download="outlook.csv" href="data:text/csv;base64,{{downloads['outlook.csv']}}">2030 and 2034 ↓</a>
+  <a class="button" download="meeting.csv" href="data:text/csv;base64,{{downloads['meeting.csv']}}">September remarks ↓</a>
+  <a class="button" download="sources.csv" href="data:text/csv;base64,{{downloads['sources.csv']}}">Source register ↓</a>
+  <button class="button" id="print">{{ 'Print report' if home else 'Print six-page brief' }}</button>
+ </div>
+ <details id="annual">
+  <summary>Annual records and original sources, 1969–2026</summary>
+  <p>{% if home %}Select a value to see its sources and how it was obtained.{% else %}Each linked count or rate opens its source.{% endif %} The diploma ratio divides annual public HS diplomas by public ninth-grade enrollment four falls earlier, including repeaters. NCES provides a separate estimated rate. Only the official four-year rate follows first-time ninth graders in an adjusted cohort. Dashes indicate missing observations. The CSV also provides the source keys, rate calculations, readiness comparisons and funding series.</p>
+  <div class="table-wrap tall" tabindex="0" aria-label="Annual observations">
+   <table><thead><tr><th>Year</th><th>UNC<br>residents</th><th>Public<br>graduates</th><th>UNC ÷<br>graduates</th><th>Grade 9<br>four years prior</th><th>UNC ÷<br>grade 9</th><th>HS diplomas ÷<br>grade 9</th><th>NCES<br>estimate</th><th>Adjusted<br>cohort</th><th>On-time<br>graduates</th><th>DPI four-year<br>rate</th></tr></thead>
+   <tbody>{% for y in d|sort(reverse=true) %}
+    <tr><th scope="row">{{y}}</th><td>{{linkcell(y,'residents')}}</td><td>{{linkcell(y,'graduates')}}</td><td>{{point(y,'pct_graduates','percent')}}</td><td>{{linkcell(y,'grade9')}}</td><td>{{point(y,'pct_grade9','percent')}}</td><td>{{point(y,'pct_graduates_of_grade9','rate')}}</td><td>{{linkcell(y,'afgr','rate')}}</td><td>{{linkcell(y,'cohort')}}</td><td>{{linkcell(y,'on_time')}}</td><td>{{linkcell(y,'rate','rate')}}</td></tr>
+   {% endfor %}</tbody></table>
+  </div>
+ </details>

@@ -1,0 +1,37 @@
+<section class="wrap closing" id="requirements" aria-labelledby="rules-title">
+ <div class="kicker">04 &nbsp; / &nbsp; North Carolina graduation requirements</div>
+ <h2 id="rules-title">{{m.early_share|num}}% of the rise in the four-year rate came before the grading scale changed.</h2>
+ <p class="intro">NC’s four-year graduation rate rose from {{n(2006,'rate','rate')}} in 2006 to {{n(2015,'rate','rate')}} by spring 2015. That gain of <b>{{m.early_gain|one}} percentage points</b> accounts for {{m.early_share|one}}% of the {{m.rate_gain|one}}-point rise through 2026. Schools began using the new scale in 2015–16.{{note(4)}}{{note(6)}}</p>
+ <figure class="gain">
+  <figcaption>When the graduation rate rose</figcaption>
+  <div class="gain-bar" aria-hidden="true"><span style="width:{{m.early_share}}%"></span></div>
+  <div class="gain-key">
+   <div><b>+{{m.early_gain|one}} points</b> <span>2006–15</span> {{source('CR',n(2006,'rate','rate') ~ ' to ' ~ n(2015,'rate','rate'))}}</div>
+   <div><b>+{{m.later_gain|one}} points</b> <span>2015–26</span> {{source('C15',n(2015,'rate','rate'))}} to {{source('CFINAL',n(2026,'rate','rate'))}}</div>
+  </div>
+  <p class="caption">Each segment shows part of the net increase in the <a href="#graduation-history">official four-year rate</a>. The rate fell in some years.</p>
+ </figure>
+
+ <h3 class="subhead">What changed for students?</h3>
+ <p class="intro">The state removed several tests as separate conditions for graduation and raised the number of credits required. The dates below distinguish the year a rule took effect from the year the affected class would normally graduate.</p>
+ <ol class="timeline">
+  <li><h3>January 2008</h3><p><b>Online credit recovery expanded.</b> The {{source('PREC','NC Virtual Public School began offering recovery courses')}} for students who had failed a required course. By 2011–12 it served students in 101 of 115 districts. Districts also used other providers. Recovery can focus on material a student missed, while a full repeat covers the whole course.</p></li>
+  <li><h3>June–July 2009</h3><p><b>The state postponed the graduation project and ended separate competency tests.</b> In June, {{source('PPAUSE','lawmakers barred a state project mandate')}} before July 2011. Effective July 1, 2009, NC dropped {{source('PTESTS','reading and math competency tests and computer skills tests')}}, including {{source('P09','alternate assessments')}}. The separate course exams below still applied.</p></li>
+  <li><h3>Fall 2009</h3><p><b>More credits and a fourth math course.</b> For new ninth graders, typically the class of 2013, the Future-Ready Core raised the minimum from {{source('POLD','20')}} to {{source('P21','21 credits')}}. The usual sequence was Algebra I, geometry and Algebra II, or Integrated Math I–III, plus a fourth math course tied to plans after high school. Approved alternatives changed the sequence. College preparation already required four math credits, while some other tracks had required three. The Occupational Course of Study had separate rules.</p></li>
+  <li><h3>July 2010</h3><p><b>The project stayed a local decision.</b> {{source('PPROJ','Session Law 2010-33')}} removed the moratorium’s end date. Local boards retained the option to require a project. A {{source('PGOAL','separate law')}} set district graduation improvement goals starting with the class of 2011. Those goals applied to school systems.</p></li>
+  <li><h3>2010–11</h3><p><b>Five exams lost their separate statewide graduation requirement.</b> The {{source('POLD','old exit standards')}} covered English I, Algebra I, biology, U.S. history, and civics and economics. Students could retest and principals could review their work. When the {{source('P10','State Board ended the exit standards')}}, required exams still counted toward course grades. Students still had to pass the courses. Districts could retain exit standards.</p></li>
+  <li><h3>Fall 2012</h3><p><b>A fourth social studies credit brought the total to 22.</b> The {{source('P22','new Future-Ready Core minimum')}} applied to students entering ninth grade in 2012–13, normally the class of 2016. This was the second increase in credits.</p></li>
+  <li><h3>2015–16</h3><p><b>Grading and repeat rules changed.</b> The {{source('P15','ten-point scale')}} applied across high school without converting past grades. Where schools used the seven-point scale, the {{source('P15study','minimum D fell from 70 to 60')}}. For courses first taken in 2015–16 or later, an eligible {{source('P16','full repeat')}} could replace the prior grade in the GPA. Credit counted once. Schools had to permit repeats after failure and could allow other cases. Shorter recovery work then earned pass/fail credit and left the original grade in place.</p></li>
+  <li><h3>Spring 2020</h3><p><b>Temporary pandemic rules applied to the graduating class.</b> The {{source('PCOV','March 27 State Board decision')}} capped local requirements at the state’s 22 credits. Schools assigned a pass or withdrawal for spring courses based on students’ grades on March 13. Students who were failing could still earn credit through remote work, recovery or a local assessment. {{source('PCOV2','Other students had different grading options')}}.</p></li>
+  <li><h3>2023–24 to 2024–25</h3><p><b>State law limited extra local credits.</b> The {{source('PSEQUENCE','2023 law')}} barred local boards from requiring credits above the {{source('PSTAT','state minimum')}} and provided a three-year sequence. The first eligible group, tenth graders in 2023–24, could {{source('PEARLY','graduate early in 2024–25')}} after completing all 22 credits. Their usual four-year graduation year was 2026.</p></li>
+  <li><h3>2025–26 and after</h3><p><b>Recovery grades and course content changed again.</b> Starting in 2025–26, {{source('PNUM','required non-elective recovery work received numeric grades')}} combined with the earlier work. For {{source('PCORE','2026–27 ninth-grade entrants')}}, computer science generally replaces an elective within the 22 credits. That class would ordinarily graduate in 2030.</p></li>
+ </ol>
+ <h3 class="subhead">What can the studies tell us?</h3>
+ <div class="pair research">
+  <div><h3>Online credit recovery</h3>
+   <p>Among NC students who failed courses, {{source('PCR','Viano and Henry')}} found that students taking online recovery were about <b>8 percentage points more likely to graduate in four years</b> than comparable students repeating courses conventionally. Some test scores were lower, particularly in biology. Students could differ in ways the records missed.</p></div>
+  <div><h3>The grading scale</h3>
+   <p>{{source('P15paper','Bowden, Rodriguez and Weingarten')}} compared students born just before and after a school-entry cutoff across different years. For those first exposed to the scale in ninth grade, {{source('PEFFECT','their main estimate')}} put the probability of graduating <b>3.3 percentage points higher</b>, alongside more absences and a less precise estimate of lower ACT scores. Initial GPA gains faded.</p></div>
+ </div>
+ <p class="aside"><b>The timing limits the claim.</b> The new scale came too late to explain the rise through spring 2015. Neither study assigns a share of the statewide increase to a policy. The comparisons involve different students, so adding the estimates would be misleading. More HS diplomas alone cannot tell us how many students were ready for Chapel Hill.</p>
+</section>

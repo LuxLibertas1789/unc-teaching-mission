@@ -1,0 +1,102 @@
+/* Screen typography and the opening spread */
+.benchmark {
+  --serif: "Source Serif 4", Georgia, serif;
+  --carolina: #4b9cd3;
+  --sky: #edf5fb;
+}
+.benchmark header {background:var(--ink);border-bottom:5px solid var(--carolina)}
+.benchmark .mast a {color:white}
+.benchmark .mast a:hover {color:var(--rule);text-underline-offset:6px}
+.benchmark .identity {font:21px var(--serif);letter-spacing:-.02em}
+.benchmark .well-mark {width:clamp(32px,2em,42px);height:auto;flex:none}
+@media(min-width:1051px) and (max-width:1170px){
+  .benchmark nav {gap:15px}
+  .benchmark .identity {font-size:18px}
+}
+.benchmark .lead {padding-top:0}
+.frontispiece {
+  display:grid;
+  grid-template-columns:minmax(0,66fr) minmax(0,30fr);
+  gap:4%;
+  align-items:center;
+  padding:clamp(38px,4.4vw,65px) 0 clamp(32px,4vw,60px);
+  background:var(--sky);
+  box-shadow:0 0 0 100vmax var(--sky);
+  clip-path:inset(0 -100vmax);
+}
+.old-well {text-align:center;justify-self:center;width:100%;max-width:310px}
+.well {display:block;width:76%;height:auto;margin:0 auto 10px}
+.old-well figcaption {text-align:center;font:italic 19px/1.35 var(--serif);letter-spacing:0}
+.old-well [lang=la] {display:block;font:normal clamp(21px,2.1vw,28px)/1.25 var(--serif);text-transform:uppercase;letter-spacing:.12em}
+.old-well a {text-decoration-color:var(--carolina);text-underline-offset:4px}
+.old-well p {font:normal 16px/1.5 var(--font);text-wrap:balance;margin:16px auto 0}
+.old-well p::before {content:"";display:block;width:46px;height:2px;background:var(--carolina);margin:0 auto 14px}
+.frontispiece h1 {font:400 clamp(40px,4.1vw,56px)/1.08 var(--serif);letter-spacing:-.043em;text-wrap:balance}
+.frontispiece h1 span,.frontispiece h1 em {display:block}
+.frontispiece .deck {font-size:clamp(18px,1.5vw,21px);line-height:1.55;letter-spacing:-.015em;max-width:640px}
+.frontispiece .share-tools {margin:28px 0 0}
+.frontispiece .button {border-radius:3px}
+.frontispiece .button:not(.main-download) {border-color:var(--blue);background:white}
+.frontispiece .button:not(.main-download):hover {background:var(--rule);text-decoration:none}
+.frontispiece .main-download:hover {text-decoration:underline}
+.frontispiece .credit {margin:16px 0 0;font-size:14px;color:var(--blue)}
+#share-status:empty {display:none}
+.benchmark .voices {padding:44px 0 0;border:0;gap:36px 6%}
+.voices>div:not(.wide) {padding-left:22px;border-left:3px solid var(--carolina)}
+.benchmark .voices blockquote {letter-spacing:-.024em;line-height:1.26}
+.benchmark .voices .wide {padding:26px 0 0}
+.voices .wide blockquote span {font:italic .78em/1.38 var(--serif);color:var(--blue)}
+.benchmark .kicker::before {content:"";display:inline-block;width:32px;height:3px;background:var(--carolina);vertical-align:middle;margin-right:12px}
+.benchmark .chapter {border-top:2px solid var(--rule)}
+.benchmark h2 {line-height:1.1}
+.benchmark .experiment {background:var(--sky)}
+.benchmark a:hover {text-decoration-thickness:2px}
+.benchmark :focus-visible {outline:3px solid #ff9e1b;outline-offset:3px}
+
+/* Separate the values controlled by the slider from static captions. */
+.benchmark .graphic input[type=range] {height:38px}
+.benchmark .g-awards .scrub {padding-inline:calc(100% * 80 / 680 - 10px)}
+.benchmark .graphic input[type=range]::-webkit-slider-runnable-track {background:var(--rule);height:4px}
+.benchmark .graphic input[type=range]::-webkit-slider-thumb {
+  width:20px;height:20px;margin-top:-8px;background:var(--ink);
+  border:3px solid white;box-shadow:0 0 0 2px var(--carolina);
+}
+.benchmark .graphic input[type=range]::-moz-range-thumb {width:16px;height:16px;box-shadow:0 0 0 2px var(--carolina)}
+.benchmark .graphic .reading {padding:14px;background:var(--sky);border:0;border-left:4px solid var(--carolina)}
+.benchmark .experiment .reading {background:white}
+.benchmark .graphic .caption {line-height:1.5}
+.benchmark .verdict {border-top:6px solid var(--carolina)}
+.benchmark .verdict .wrap {max-width:850px}
+.benchmark .verdict a,.benchmark .verdict .kicker {color:var(--rule)}
+.benchmark .verdict a:hover {color:white}
+
+@media(max-width:1050px){
+  .benchmark .mast {flex-wrap:wrap;padding:16px 0}
+  .benchmark nav {gap:16px}
+  .benchmark .identity {font-size:18px}
+  .frontispiece h1 {font-size:clamp(34px,4.3vw,44px)}
+}
+@media(max-width:780px){
+  .benchmark .mast {gap:10px}
+  .benchmark nav {width:100%;gap:0 16px;justify-content:flex-start;font-size:13px}
+  .benchmark nav a {padding:6px 0}
+  .frontispiece {grid-template-columns:1fr;gap:26px}
+  .frontispiece h1 {max-width:100%;font-size:clamp(32px,6.8vw,43px)}
+  .frontispiece .kicker {font-size:clamp(9px,2.5vw,10px);line-height:1.6;letter-spacing:.05em;text-wrap:balance}
+  .frontispiece .kicker::before {display:none}
+  .old-well {max-width:360px}
+  .well {width:clamp(138px,41vw,166px)}
+  .old-well figcaption {font-size:17px}
+  .old-well p {font-size:15px;margin-top:10px}
+  .old-well p::before {margin-bottom:10px}
+  .benchmark .voices {gap:26px;padding-top:30px}
+  .voices>div:not(.wide) {padding-left:15px}
+  .benchmark .graphic .reading {padding:10px}
+}
+@media(max-width:600px){
+  .benchmark .identity {font-size:clamp(15px,4.5vw,17px)}
+  .frontispiece {padding:25px 0 30px}
+  .frontispiece .share-tools {gap:6px}
+  .frontispiece .credit {font-size:12px}
+  .benchmark .frontispiece .button {padding:12px 7px;font-size:12px}
+}
